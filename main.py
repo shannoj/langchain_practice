@@ -1,20 +1,19 @@
 from langchain_community.document_loaders import PyPDFLoader
-
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
 from langchain_core.vectorstores import InMemoryVectorStore
-
+from langchain_community.document_loaders import WebBaseLoader
 from langchain_core.documents import Document
 from langchain_core.runnables import chain
-
 from dotenv import load_dotenv
 import os
+from langchain_openai import OpenAIEmbeddings
+from langchain.chat_models import init_chat_model
 
 load_dotenv()
 
-from langchain_openai import OpenAIEmbeddings
-
 embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
+
+model = init_chat_model("gpt-4.1-nano")
 
 file_path = "nke-10k-2023.pdf"
 loader = PyPDFLoader(file_path)
